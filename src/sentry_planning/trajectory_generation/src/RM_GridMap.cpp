@@ -47,20 +47,22 @@ void GlobalMap::initGridMap(ros::NodeHandle &nh, std::string occ_map_file, std::
     m_robot_radius_dash = robot_radius;
     search_radius = _search_radius;
 
-    cv::Mat occ_map3c;
-    occ_map3c = cv::imread(occ_map_file);
-    std::vector <cv::Mat> channels;
-    cv::split(occ_map3c, channels);
-    cv::Mat occ_map = channels.at(0);
+    cv::Mat occ_map = cv::imread(occ_map_file, cv::IMREAD_GRAYSCALE);//直接以灰度模式读取
+    // cv::Mat occ_map3c;
+    // occ_map3c = cv::imread(occ_map_file);
+    // std::vector <cv::Mat> channels;
+    // cv::split(occ_map3c, channels);
+    // cv::Mat occ_map = channels.at(0);
 
     cv::Mat bev_map;
     bev_map = cv::imread(bev_map_file);
 
-    cv::Mat distance_map;
-    distance_map = cv::imread(distance_map_file);
-    std::vector <cv::Mat> topo_channels;
-    cv::split(distance_map, topo_channels);
-    cv::Mat topo_map = topo_channels.at(0);
+    cv::Mat topo_map = cv::imread(distance_map_file, cv::IMREAD_GRAYSCALE);//直接以灰度模式读取
+    // cv::Mat distance_map;
+    // distance_map = cv::imread(distance_map_file);
+    // std::vector <cv::Mat> topo_channels;
+    // cv::split(distance_map, topo_channels);
+    // cv::Mat topo_map = topo_channels.at(0);
 
     // 四个回调函数分别对应真实与仿真环境的回调数据
     m_local_point_sub = m_node.subscribe<sensor_msgs::PointCloud2>("/cloud_registered_world", 1, &GlobalMap::lidarCloudCallback, this);
